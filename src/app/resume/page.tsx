@@ -1,275 +1,257 @@
 "use client";
 
-import { FiDownload, FiArrowLeft } from "react-icons/fi";
+import { FiArrowLeft, FiDownload } from "react-icons/fi";
+
+const LINKEDIN_URL = "https://www.linkedin.com/in/iniubong-udofot-b21984450";
 
 export default function ResumePage() {
   return (
     <>
-      {/* Screen-only controls */}
-      <div className="print:hidden fixed top-0 left-0 right-0 z-50 bg-dark/90 backdrop-blur-xl border-b border-white/10">
-        <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-          <a
-            href="/"
-            className="flex items-center gap-2 text-white/60 hover:text-white transition-colors text-sm"
-          >
+      <div className="resume-controls print:hidden">
+        <div className="resume-controls-inner">
+          <a href="/" className="resume-control-link">
             <FiArrowLeft /> Back to Portfolio
           </a>
-          <button
-            onClick={() => window.print()}
-            className="flex items-center gap-2 px-5 py-2.5 bg-accent hover:bg-accent-light text-white rounded-full text-sm font-medium transition-all hover:shadow-[0_0_30px_rgba(109,40,217,0.3)]"
-          >
-            <FiDownload /> Save as PDF
-          </button>
+          <a href="/RESUME.pdf" download="Iniubong-Udofot-Resume-2026.pdf" className="resume-download-button">
+            <FiDownload /> Download PDF
+          </a>
         </div>
       </div>
 
-      {/* Resume Content */}
-      <div className="resume-page min-h-screen bg-dark print:bg-white pt-20 print:pt-0 pb-16 print:pb-0">
-        <div className="max-w-[800px] mx-auto px-8 print:px-12 py-10 print:py-8 bg-dark-100 print:bg-white text-white print:text-black">
-          {/* Header */}
-          <header className="text-center border-b-2 border-violet-500 print:border-blue-700 pb-5 mb-6">
-            <h1 className="text-3xl print:text-[28px] font-bold tracking-wide text-white print:text-black uppercase">
-              Iniubong Uko Udofot
-            </h1>
-            <p className="mt-2 text-sm print:text-[11px] text-white/60 print:text-gray-600 font-medium tracking-wide">
-              FULLSTACK SOFTWARE ENGINEER | ABUJA, NIGERIA | +234 802 498 3733
-            </p>
-            <p className="mt-1 text-sm print:text-[11px] text-white/50 print:text-gray-500">
-              <a href="mailto:iniubongudofot2000@gmail.com" className="hover:text-violet-400 print:text-blue-700 print:underline">
-                iniubongudofot2000@gmail.com
-              </a>
-              {" | "}
-              <a href="https://www.linkedin.com/in/ini-udofot-va-net-worker/" className="hover:text-violet-400 print:text-blue-700 print:underline">
-                LinkedIn
-              </a>
-              {" | "}
-              <a href="https://github.com/gloriousnetworker" className="hover:text-violet-400 print:text-blue-700 print:underline">
-                GitHub
-              </a>
-              {" | "}
-              <a href="https://gloriouslive.vercel.app" className="hover:text-violet-400 print:text-blue-700 print:underline">
-                gloriouslive.vercel.app
-              </a>
-            </p>
-          </header>
+      <main className="resume-shell">
+        <article className="resume-sheet">
+          <ResumeHeader />
 
-          {/* Career Summary */}
-          <Section title="CAREER SUMMARY">
-            <p className="text-sm print:text-[11px] text-white/70 print:text-gray-700 leading-relaxed">
-              Dynamic and innovative <strong className="text-white print:text-black">Full Stack Software Engineer</strong> with{" "}
-              <strong className="text-white print:text-black">6+ years</strong> of professional experience specializing
-              in <strong className="text-white print:text-black">React.js, Next.js, TypeScript</strong>, and modern web technologies.
-              Proven track record of architecting and delivering multi-application ecosystems from scratch — including user-facing platforms,
-              admin dashboards, and backend APIs. Currently building climate technology at DCarbon while simultaneously founding
-              and scaling three personal ventures: a developer mentorship company (CPG Network), a social platform for
-              Nigerian corps members (Corpers Connect), and an EdTech exam simulation platform (Einstein&apos;s CBT). A builder at heart
-              who thrives on turning complex problems into elegant, user-centered products.
+          <Section title="Professional Summary">
+            <p>
+              Product-focused Full-Stack Software Engineer with 6+ years of experience
+              building complete web applications from idea and system design through
+              implementation, testing, deployment, and operational support. Strong in
+              React, Next.js, TypeScript, Node.js, Fastify, PostgreSQL, frontend
+              architecture, API integration, and workflow automation. Delivered
+              production and pre-launch platforms across healthcare, mobility, climate
+              technology, AI, fintech, education, and online communities.
             </p>
           </Section>
 
-          {/* Skills */}
-          <Section title="TECHNICAL SKILLS">
-            <div className="space-y-2 text-sm print:text-[11px]">
-              <SkillRow
-                category="Frontend Development"
-                skills="React.js, Next.js, Redux, JavaScript (ES6+), TypeScript, TailwindCSS, HTML5, CSS3, Framer Motion, GSAP, D3.js, SVG, Angular"
-              />
-              <SkillRow
-                category="Backend Development"
-                skills="Node.js, Express.js, Python, RESTful APIs, Strapi (Headless CMS)"
-              />
-              <SkillRow
-                category="Databases"
-                skills="PostgreSQL, MongoDB, MySQL, Firebase (Firestore & Auth), Supabase"
-              />
-              <SkillRow
-                category="DevOps & Cloud"
-                skills="Git, GitHub, Docker, CI/CD Pipelines, Vercel, AWS, Microsoft Azure"
-              />
-              <SkillRow
-                category="Design & Tooling"
-                skills="Figma, Responsive Design, Wireframing, Prototyping, Jira, Trello, Slack"
-              />
-              <SkillRow
-                category="Soft Skills"
-                skills="Team Leadership, Mentorship, Cross-functional Collaboration, Agile/Scrum, Technical Communication"
-              />
-            </div>
-          </Section>
-
-          {/* Professional Experience */}
-          <Section title="PROFESSIONAL WORK EXPERIENCE">
+          <Section title="Professional Experience">
             <ExperienceEntry
               role="Frontend Engineer"
-              company="DCarbon — EDUMARCO Services"
+              company="DCarbon - EDUMARCO Services"
               location="Abuja, Nigeria (Remote)"
-              period="Jan 2024 — Present"
+              period="Jan 2024 - Present"
               bullets={[
-                "Architected and delivered 4 interconnected frontend applications from scratch: main user platform, admin dashboard, email CMS frontend, and Strapi-powered backend — serving as the sole frontend architect of the entire ecosystem.",
-                "Built comprehensive data-driven visualization dashboards for environmental impact metrics, carbon credit analytics, and sustainability tracking using React.js, Next.js, and TypeScript.",
-                "Integrated a headless CMS (Strapi) for automated email campaign management, enabling the marketing team to manage campaigns without developer intervention.",
-                "Implemented responsive, accessible design systems using TailwindCSS and modern component patterns, ensuring consistent UX across all 4 applications.",
-                "Collaborated with backend engineers, designers, and product stakeholders in an agile environment to ship features on tight deadlines.",
+                "Architected and delivered a connected climate-tech ecosystem spanning the customer platform, administration workflows, email CMS, and Strapi-powered content operations.",
+                "Built data-rich interfaces for carbon-credit operations, environmental impact metrics, facility onboarding, document workflows, and sustainability reporting.",
+                "Built accessible, reusable components and partnered with product, design, and backend teams to ship features across customer and internal applications.",
               ]}
-              tech="React.js, Next.js, TypeScript, TailwindCSS, Strapi, Node.js, Vercel"
+              tech="React, Next.js, TypeScript, Tailwind CSS, Strapi, Node.js, Vercel"
             />
+
             <ExperienceEntry
               role="Frontend Team Leader"
               company="HermexTravels"
               location="Abuja, Nigeria (Remote)"
-              period="Nov 2023 — Dec 2023"
+              period="Nov 2023 - Dec 2023"
               bullets={[
-                "Led the frontend team in designing and shipping a travel booking platform tailored to a global audience with real-time booking updates and interactive data visualization.",
-                "Achieved a 40% improvement in page load times through API integration optimization, code splitting, and lazy loading strategies.",
-                "Increased customer satisfaction and engagement metrics by 30% through mobile-first responsive redesign.",
-                "Managed the full UI/UX pipeline from wireframing in Figma to production-ready implementation, ensuring design consistency and accessibility.",
-                "Mentored junior developers through code reviews, pair programming sessions, and documentation of frontend best practices.",
+                "Led frontend delivery for a responsive travel-booking platform with real-time booking updates and interactive data experiences.",
+                "Improved page-load performance by 40% through API optimization, code splitting, and lazy loading. Supported a mobile-first redesign associated with a 30% increase in engagement.",
+                "Managed the Figma-to-production workflow and mentored developers through reviews, pair programming, and frontend standards.",
               ]}
-              tech="React.js, Next.js, React Native, TailwindCSS, Figma, JavaScript"
+              tech="React, Next.js, React Native, Tailwind CSS, Figma"
             />
+
             <ExperienceEntry
               role="AI & LLM Systems Developer"
               company="Sohclick Technology Limited"
               location="Remote"
-              period="Jan 2022 — Dec 2023"
+              period="Jan 2022 - Dec 2023"
               bullets={[
-                "Developed seamless frontend solutions for AI and NLP-powered enterprise applications using React.js and Next.js.",
-                "Integrated complex graphical representations and data visualization components into AI-driven tools, enhancing data interpretation and user engagement.",
-                "Collaborated with data scientists and backend engineers to integrate Hugging Face models into intuitive React-based user experiences.",
-                "Enhanced AI-driven feature performance by over 25% through optimized frontend rendering, efficient data flow, and strategic caching.",
+                "Built React and Next.js interfaces for AI and NLP-powered enterprise applications and data-visualization workflows.",
+                "Integrated Hugging Face models with data science and backend teams, and improved AI-feature performance by more than 25% through rendering and data-flow optimization.",
               ]}
-              tech="Python, React.js, Next.js, AWS, Hugging Face, D3.js"
+              tech="React, Next.js, Python, AWS, Hugging Face, D3.js"
             />
+          </Section>
+
+          <Section title="Earlier Experience">
             <ExperienceEntry
               role="Software Developer"
               company="Sohclick Technology Limited"
               location="Jos, Plateau State"
-              period="Jan 2021 — Dec 2022"
-              bullets={[
-                "Built data-driven web applications for financial and educational sector clients, focusing on interactive dashboards and robust data visualization using D3.js and React.",
-                "Developed and maintained responsive web applications ensuring cross-device accessibility and WCAG compliance.",
-                "Optimized application performance, reducing initial load times by 30%+ and improving Lighthouse scores across all key metrics.",
-                "Worked closely with UI/UX designers to refine interfaces and translate high-fidelity mockups into pixel-perfect implementations.",
-              ]}
-              tech="React.js, Next.js, Angular, TailwindCSS, D3.js, Git"
+              period="Jan 2021 - Dec 2022"
+              bullets={["Built responsive applications and interactive dashboards for finance and education clients."]}
+              tech="React, Next.js, Angular, Tailwind CSS, D3.js"
             />
             <ExperienceEntry
               role="Software Developer"
               company="HeroyFoods Ltd."
               location="Jos, Nigeria (Remote)"
-              period="Jan 2020 — Sept 2020"
-              bullets={[
-                "Developed responsive, user-friendly applications for a fintech platform focused on financial management tools for startups.",
-                "Improved page load speeds by 25% through code optimization, lazy loading, and bundle size reduction.",
-                "Implemented consistent design patterns using TailwindCSS component libraries and reusable React components.",
-                "Participated in agile ceremonies including sprint planning, daily standups, and retrospectives, ensuring efficient delivery cycles.",
-              ]}
-              tech="React.js, Next.js, TailwindCSS, JavaScript"
+              period="Jan 2020 - Sep 2020"
+              bullets={["Built financial-management interfaces and reusable React components. Improved page-load speed by 25% through lazy loading and bundle optimization."]}
+              tech="React, Next.js, Tailwind CSS, JavaScript"
             />
           </Section>
 
-          {/* Personal Ventures */}
-          <Section title="PERSONAL VENTURES & ENTREPRENEURSHIP">
-            <div className="space-y-4">
-              <VentureEntry
-                title="CPG Network — Founder & Lead Instructor"
-                period="2024 — Present"
-                description="Founded a tech education company dedicated to building the next generation of developers. Stream live beginner-friendly programming classes on YouTube, run remote mentorship programs, and help individuals from all backgrounds break into the tech industry."
-                link="youtube.com/@CPG-Network"
-              />
-              <VentureEntry
-                title="Corpers Connect — Founder & CEO"
-                period="2024 — Present"
-                description="Conceived and built a full-stack social media and chat platform connecting Nigerian NYSC corps members nationwide. Features real-time messaging, community forums, event management, and a comprehensive admin dashboard with role-based access control across 4 interconnected applications."
-                link="corpersconnect.com.ng"
-              />
-              <VentureEntry
-                title="Einstein's CBT — Creator & Lead Developer"
-                period="2024 — Present"
-                description="Built an EdTech platform enabling secondary school students to practice for WAEC examinations through realistic computer-based testing simulation. Features a three-tier admin hierarchy, real-time exam simulation, question bank management, and automated performance analytics across 5 interconnected applications."
-                link="einstein-s-cbt.vercel.app"
-              />
-            </div>
+          <footer className="resume-page-footer">Iniubong Uko Udofot | Page 1 of 2</footer>
+        </article>
+
+        <article className="resume-sheet">
+          <Section title="Selected End-to-End Products">
+            <ProjectEntry
+              title="Rocks & Gardens Clinics Hospital Management System"
+              meta="Full-Stack Engineering | 2026 | Deployed client system"
+              link="rocks-n-gardens-clinics-hms.vercel.app"
+              linkLabel="Prototype demo"
+              bullets={[
+                "Designed and deployed a React/TypeScript, Node.js/Fastify, and PostgreSQL hospital platform connecting reception, nursing, consultations, inpatient care, laboratory, pharmacy, inventory, billing, receipts, subscriptions, and reporting.",
+                "Delivered role-based access, versioned migrations, auditable clinical and financial workflows, clinic-network deployment, and documented backup and recovery procedures.",
+                "Verified the connected-care release with 475 automated test cases across application, database, and browser workflows.",
+              ]}
+              tech="React, TypeScript, Node.js, Fastify, PostgreSQL, Vitest, Playwright"
+            />
+
+            <ProjectEntry
+              title="Confluence Ride Mobility Platform"
+              meta="Product & Full-Stack Engineer | 2026 | Pre-launch platform"
+              link="confluence-rider.vercel.app"
+              linkLabel="Project website"
+              bullets={[
+                "Built a five-application mobility ecosystem covering rider and driver web experiences, React Native mobile, an operations dashboard, a public website, and a TypeScript API server.",
+                "Implemented authentication, driver onboarding and KYC, booking and trip operations, mapping and routing, payment and wallet controls, safety flows, and granular administration.",
+                "Improved release readiness through database migrations, automated API and browser tests, accessibility checks, and deployment verification.",
+              ]}
+              tech="React, React Native, TypeScript, Fastify, PostgreSQL, Socket.IO, Playwright"
+            />
+
+            <ProjectEntry
+              title="Ride with Me Booking & Driver Network"
+              meta="Product & Full-Stack Engineer | 2026 | Pilot build"
+              bullets={[
+                "Built mobile-first guest booking with route and fare estimates, OTP verification, scheduled requests, private rider tracking, and driver counteroffers.",
+                "Built tools for partner enrollment, driver availability, and WhatsApp dispatch, with safeguards against double-booking and duplicate settlements.",
+              ]}
+              tech="React, TypeScript, Node.js, Fastify, PostgreSQL, Vite, Playwright"
+            />
+
+            <ProjectEntry
+              title="Corpers Connect Community Platform"
+              meta="Founder & Product Engineer | 2024 - Present"
+              link="corpersconnect.vercel.app"
+              linkLabel="Project website"
+              bullets={[
+                "Conceived and built a full-stack community and social platform for Nigerian corps members, including web, mobile, administration, backend API, and public website experiences.",
+                "Built real-time messaging, community posts, and role-based administration for the NYSC community.",
+              ]}
+              tech="Next.js, TypeScript, Node.js, PostgreSQL, React Native, Tailwind CSS"
+            />
           </Section>
 
-          {/* Education */}
-          <Section title="EDUCATION">
-            <div className="flex justify-between items-start">
-              <div>
-                <p className="font-bold text-sm print:text-[11px] text-white print:text-black">
-                  B.Sc.(Ed) — Computer Science
-                </p>
-                <p className="text-sm print:text-[11px] text-white/50 print:text-gray-600">
-                  University of Jos, Jos, Plateau State, Nigeria
-                </p>
-              </div>
-              <span className="text-sm print:text-[11px] text-white/40 print:text-gray-500 font-mono flex-shrink-0 ml-4">
-                2022
-              </span>
-            </div>
+          <Section title="Core Technical Skills">
+            <SkillRow label="Frontend" value="React, Next.js, TypeScript, JavaScript, Tailwind CSS, Redux, React Native" />
+            <SkillRow label="Backend & Data" value="Node.js, Fastify, Express, REST, WebSockets, PostgreSQL, Drizzle, Firebase" />
+            <SkillRow label="Cloud & Quality" value="Git, Docker, CI/CD, AWS, Vercel, Railway, Vitest, Playwright, accessibility testing" />
           </Section>
 
-          {/* Certifications */}
-          <Section title="CERTIFICATIONS">
-            <ul className="space-y-1 text-sm print:text-[11px] text-white/70 print:text-gray-700">
-              <li>• HackerRank — Frontend Developer Certificate</li>
-              <li>• HackerRank — React.js Developer Certificate</li>
-              <li>• HNG Internship — Completion Certificate</li>
-            </ul>
-          </Section>
-
-          {/* References */}
-          <div className="mt-6 pt-4 border-t border-white/10 print:border-gray-300">
-            <p className="text-sm print:text-[11px] text-white/30 print:text-gray-400 italic">
-              References available on request.
+          <Section title="Additional Products & Leadership">
+            <p>
+              <strong>CPG Network:</strong> Founder and Lead Instructor providing programming education and remote mentorship. {" "}
+              <strong>Einstein&apos;s CBT:</strong> Creator and Lead Developer of a multi-application WAEC examination-practice and analytics platform.
             </p>
+          </Section>
+
+          <div className="resume-two-column">
+            <Section title="Education">
+              <p><strong>B.Sc.(Ed), Computer Science</strong></p>
+              <p>University of Jos, Nigeria | 2022</p>
+            </Section>
+            <Section title="Certifications">
+              <p>HackerRank Frontend Developer</p>
+              <p>HackerRank React Developer</p>
+              <p>HNG Internship Completion</p>
+            </Section>
           </div>
-        </div>
-      </div>
+
+          <footer className="resume-page-footer">Iniubong Uko Udofot | Page 2 of 2</footer>
+        </article>
+      </main>
+
+      <style jsx global>{`
+        @page { size: A4; margin: 0; }
+        * { box-sizing: border-box; }
+        .resume-controls { position: sticky; top: 0; z-index: 50; background: rgba(10, 10, 18, 0.92); border-bottom: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(16px); }
+        .resume-controls-inner { max-width: 210mm; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+        .resume-control-link, .resume-download-button { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+        .resume-control-link { color: rgba(255,255,255,0.7); }
+        .resume-download-button { border: 0; border-radius: 999px; padding: 10px 18px; color: white; background: #6d28d9; cursor: pointer; }
+        .resume-shell { min-height: 100vh; padding: 32px 0 64px; background: #07070d; }
+        .resume-sheet { position: relative; width: 210mm; min-height: 296.8mm; margin: 0 auto 28px; padding: 13mm 15mm 14mm; background: #fff; color: #172033; font-family: Arial, Helvetica, sans-serif; font-size: 10.25pt; line-height: 1.31; box-shadow: 0 24px 80px rgba(0,0,0,0.35); }
+        .resume-header { padding-bottom: 4.5mm; border-bottom: 2px solid #1d4ed8; margin-bottom: 4mm; }
+        .resume-header h1 { margin: 0; color: #111827; font-size: 21pt; letter-spacing: 0.08em; line-height: 1; }
+        .resume-title { margin: 5px 0 3px; color: #1d4ed8; font-size: 9.8pt; font-weight: 700; letter-spacing: 0.04em; }
+        .resume-contact { margin: 0; color: #475569; font-size: 8.2pt; }
+        .resume-contact a { color: #1d4ed8; text-decoration: none; }
+        .resume-section { margin: 0 0 3.6mm; }
+        .resume-section h2 { margin: 0 0 1.8mm; padding-bottom: 1mm; border-bottom: 1px solid #cbd5e1; color: #1d4ed8; font-size: 10pt; letter-spacing: 0.1em; text-transform: uppercase; }
+        .resume-section p { margin: 0 0 1.2mm; }
+        .skill-row { margin: 0; }
+        .skill-row strong { color: #111827; }
+        .experience-entry, .project-entry { margin-bottom: 2.8mm; }
+        .entry-heading { display: flex; justify-content: space-between; gap: 6mm; align-items: baseline; }
+        .entry-heading h3 { margin: 0; color: #111827; font-size: 11pt; }
+        .entry-heading span { color: #475569; font-size: 9pt; white-space: nowrap; }
+        .entry-subheading { margin: 0.3mm 0 0.9mm !important; color: #475569; font-size: 9pt; }
+        .resume-list { margin: 0; padding: 0 0 0 4mm; list-style: disc outside; }
+        .resume-list li { margin: 0 0 0.55mm; }
+        .resume-list li::marker { color: #1d4ed8; }
+        .entry-tech { margin-top: 0.7mm !important; color: #475569; font-size: 8.75pt; }
+        .project-link { color: #1d4ed8; font-size: 9pt; font-weight: 600; white-space: nowrap; }
+        .resume-two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+        .resume-page-footer { position: absolute; left: 15mm; right: 15mm; bottom: 7mm; padding-top: 1.3mm; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 8pt; text-align: right; }
+        @media screen and (max-width: 850px) {
+          .resume-shell { padding: 0; }
+          .resume-sheet { width: 100%; min-height: auto; margin: 0 0 16px; padding: 24px; box-shadow: none; }
+          .resume-two-column { grid-template-columns: 1fr; }
+          .entry-heading { align-items: flex-start; flex-direction: column; gap: 1px; }
+          .resume-page-footer { position: static; margin-top: 24px; }
+        }
+        @media print {
+          html, body { width: 210mm; background: white !important; }
+          .resume-controls, .grain-overlay { display: none !important; }
+          .resume-shell { padding: 0; background: white !important; }
+          .resume-sheet { margin: 0; box-shadow: none; break-after: page; page-break-after: always; }
+          .resume-sheet:last-child { break-after: auto; page-break-after: auto; }
+        }
+      `}</style>
     </>
   );
 }
 
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
+function ResumeHeader() {
   return (
-    <section className="mb-6">
-      <h2 className="text-sm print:text-[12px] font-bold tracking-widest text-violet-400 print:text-blue-700 uppercase border-b border-white/10 print:border-gray-300 pb-1 mb-3">
-        {title}
-      </h2>
-      {children}
-    </section>
+    <header className="resume-header">
+      <h1>INIUBONG UKO UDOFOT</h1>
+      <p className="resume-title">FULL-STACK SOFTWARE ENGINEER | END-TO-END PRODUCT ENGINEER</p>
+      <p className="resume-contact">
+        Abuja, Nigeria | +234 802 498 3733 | {" "}
+        <a href="mailto:iniubongudofot2000@gmail.com">iniubongudofot2000@gmail.com</a> | {" "}
+        <a href={LINKEDIN_URL}>LinkedIn</a> | {" "}
+        <a href="https://github.com/gloriousnetworker">GitHub</a> | {" "}
+        <a href="https://gloriouslive.vercel.app">Portfolio</a>
+      </p>
+    </header>
   );
 }
 
-function SkillRow({
-  category,
-  skills,
-}: {
-  category: string;
-  skills: string;
-}) {
-  return (
-    <p className="text-white/70 print:text-gray-700">
-      <strong className="text-white print:text-black">{category}:</strong>{" "}
-      {skills}
-    </p>
-  );
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return <section className="resume-section"><h2>{title}</h2>{children}</section>;
 }
 
-function ExperienceEntry({
-  role,
-  company,
-  location,
-  period,
-  bullets,
-  tech,
-}: {
+function SkillRow({ label, value }: { label: string; value: string }) {
+  return <p className="skill-row"><strong>{label}:</strong> {value}</p>;
+}
+
+function ExperienceEntry({ role, company, location, period, bullets, tech }: {
   role: string;
   company: string;
   location: string;
@@ -278,65 +260,32 @@ function ExperienceEntry({
   tech: string;
 }) {
   return (
-    <div className="mb-5 last:mb-0">
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1">
-        <div>
-          <p className="font-bold text-sm print:text-[11px] text-white print:text-black">
-            {role}
-          </p>
-          <p className="text-sm print:text-[11px] text-white/50 print:text-gray-600">
-            {company}, {location}
-          </p>
-        </div>
-        <span className="text-sm print:text-[11px] text-white/40 print:text-gray-500 font-mono flex-shrink-0">
-          {period}
-        </span>
-      </div>
-      <ul className="mt-2 space-y-1.5">
-        {bullets.map((bullet, i) => (
-          <li
-            key={i}
-            className="text-sm print:text-[11px] text-white/60 print:text-gray-700 pl-4 relative before:content-['•'] before:absolute before:left-0 before:text-violet-400 print:before:text-black leading-relaxed"
-          >
-            {bullet}
-          </li>
-        ))}
-      </ul>
-      <p className="mt-1.5 text-xs print:text-[10px] text-white/40 print:text-gray-500">
-        <strong className="text-white/50 print:text-gray-600">Technologies:</strong>{" "}
-        {tech}
-      </p>
+    <div className="experience-entry">
+      <div className="entry-heading"><h3>{role}</h3><span>{period}</span></div>
+      <p className="entry-subheading">{company} | {location}</p>
+      <ul className="resume-list">{bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+      <p className="entry-tech"><strong>Technologies:</strong> {tech}</p>
     </div>
   );
 }
 
-function VentureEntry({
-  title,
-  period,
-  description,
-  link,
-}: {
+function ProjectEntry({ title, meta, bullets, tech, link, linkLabel }: {
   title: string;
-  period: string;
-  description: string;
-  link: string;
+  meta: string;
+  bullets: string[];
+  tech: string;
+  link?: string;
+  linkLabel?: string;
 }) {
   return (
-    <div>
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1">
-        <p className="font-bold text-sm print:text-[11px] text-white print:text-black">
-          {title}
-        </p>
-        <span className="text-sm print:text-[11px] text-white/40 print:text-gray-500 font-mono flex-shrink-0">
-          {period}
-        </span>
+    <div className="project-entry">
+      <div className="entry-heading">
+        <h3>{title}</h3>
+        {link && <a className="project-link" href={`https://${link}`}>{linkLabel ?? link}</a>}
       </div>
-      <p className="text-sm print:text-[11px] text-white/60 print:text-gray-700 mt-1 leading-relaxed">
-        {description}
-      </p>
-      <p className="text-xs print:text-[10px] text-violet-400 print:text-blue-700 mt-1">
-        {link}
-      </p>
+      <p className="entry-subheading">{meta}</p>
+      <ul className="resume-list">{bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+      <p className="entry-tech"><strong>Technologies:</strong> {tech}</p>
     </div>
   );
 }

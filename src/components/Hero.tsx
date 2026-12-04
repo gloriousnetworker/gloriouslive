@@ -6,12 +6,10 @@ import gsap from "gsap";
 import { FiDownload, FiArrowRight } from "react-icons/fi";
 
 const roles = [
-  "Fullstack Software Engineer",
+  "Full-Stack Software Engineer",
   "Frontend Specialist — 6+ Years",
-  "React & Next.js Expert",
-  "Founder @ CPG Network",
-  "CEO @ Corpers Connect",
-  "Builder of Products People Use",
+  "React, Next.js & TypeScript",
+  "Healthcare & Mobility Product Builder",
 ];
 
 function ParticleField() {
@@ -244,9 +242,8 @@ export default function Hero() {
           transition={{ delay: 1.5, duration: 0.8 }}
           className="text-lg text-white/40 max-w-2xl mx-auto mb-12 leading-relaxed"
         >
-          Building scalable, high-performance web applications with modern
-          technologies. Turning complex problems into elegant, user-centered
-          solutions.
+          I build web applications from scratch, from designing the first workflow
+          and data model to testing and deploying the finished product.
         </motion.p>
 
         {/* CTA Buttons */}

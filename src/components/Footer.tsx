@@ -72,7 +72,7 @@ export default function Footer() {
             {[
               { icon: FiGithub, url: "https://github.com/gloriousnetworker" },
               { icon: FaWhatsapp, url: "https://wa.me/2348024983733" },
-              { icon: FaLinkedin, url: "https://www.linkedin.com/in/ini-udofot-va-net-worker/" },
+              { icon: FaLinkedin, url: "https://www.linkedin.com/in/iniubong-udofot-b21984450" },
               { icon: FiMail, url: "mailto:iniubongudofot2000@gmail.com" },
             ].map((social, i) => (
               <motion.a

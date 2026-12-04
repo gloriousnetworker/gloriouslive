@@ -36,8 +36,8 @@ const ventures = [
     title: "Corpers Connect",
     role: "Founder & CEO",
     description:
-      "A global chat and social platform built for Nigerian corps members to connect, share resources, and build communities during NYSC service.",
-    link: "https://corpersconnect.com.ng",
+      "A community and messaging platform for Nigerian corps members during NYSC service.",
+    link: "https://corpersconnect.vercel.app",
     icon: FaRocket,
     color: "text-violet-400",
   },

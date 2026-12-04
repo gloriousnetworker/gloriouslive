@@ -40,7 +40,7 @@ const socials = [
   {
     name: "LinkedIn",
     icon: FaLinkedin,
-    url: "https://www.linkedin.com/in/ini-udofot-va-net-worker/",
+    url: "https://www.linkedin.com/in/iniubong-udofot-b21984450",
     color: "hover:text-blue-400",
   },
   {

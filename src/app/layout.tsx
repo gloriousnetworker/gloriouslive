@@ -22,9 +22,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Iniubong Udofot | Fullstack Software Engineer",
+  title: "Iniubong Udofot | Full-Stack Software Engineer",
   description:
-    "Dynamic and highly skilled Full Stack Software Engineer with 6+ years of experience specializing in React.js, Next.js, TypeScript, and modern web technologies.",
+    "Full-stack software engineer building and deploying web applications in healthcare, mobility, climate technology, and education.",
   keywords: [
     "Fullstack Developer",
     "React.js",
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
     title: "IU Portfolio",
   },
   openGraph: {
-    title: "Iniubong Udofot | Fullstack Software Engineer",
+    title: "Iniubong Udofot | Full-Stack Software Engineer",
     description:
-      "Dynamic Full Stack Software Engineer specializing in React.js, Next.js, and TypeScript.",
+      "Web application design, development, testing, and deployment with React, Next.js, TypeScript, Node.js, and PostgreSQL.",
     type: "website",
     url: "https://gloriouslive.vercel.app",
   },

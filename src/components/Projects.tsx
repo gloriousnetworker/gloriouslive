@@ -31,6 +31,60 @@ const techIcons: Record<string, React.ElementType> = {
 
 const projects = [
   {
+    title: "Rocks & Gardens Clinics HMS",
+    subtitle: "Deployed Hospital Operations Platform",
+    badge: "Production Client System",
+    badgeColor: "bg-rose-500/20 text-rose-300 border-rose-500/30",
+    description:
+      "A production hospital management system deployed for Rocks & Gardens Clinics. I led the product architecture and delivery of connected reception, nursing, consultation, inpatient care, laboratory, pharmacy, inventory, billing, receipts, subscriptions, and reporting workflows. The release uses a React and TypeScript interface, a Node.js/Fastify API, PostgreSQL migrations, role-based access controls, and a clinic-network deployment with verified backup and recovery procedures.",
+    tech: ["React", "TypeScript", "Node.js", "Fastify", "PostgreSQL", "Playwright"],
+    links: {
+      live: "https://rocks-n-gardens-clinics-hms.vercel.app",
+      admin: null,
+      github: null,
+    },
+    apps: ["Clinical Workflows", "Laboratory & Pharmacy", "Billing & Inventory", "Operations Reporting"],
+    color: "from-rose-500/20 to-orange-500/20",
+    borderColor: "border-rose-500/30",
+    accentColor: "text-rose-300",
+  },
+  {
+    title: "Confluence Ride",
+    subtitle: "Multi-Application Mobility Platform - Product & Full-Stack Engineering",
+    badge: "Pre-Launch Platform",
+    badgeColor: "bg-blue-500/20 text-blue-300 border-blue-500/30",
+    description:
+      "A five-application mobility ecosystem spanning rider and driver web experiences, a React Native mobile client, an operations dashboard, a public website, and a TypeScript API. The platform covers secure authentication, driver onboarding and KYC, booking and trip state management, real-time operations, mapping and routing, wallet and payment controls, safety workflows, granular admin permissions, and production-readiness testing.",
+    tech: ["React", "TypeScript", "Node.js", "Fastify", "PostgreSQL", "React Native"],
+    links: {
+      live: "https://confluence-rider.vercel.app",
+      admin: null,
+      github: null,
+    },
+    apps: ["Rider & Driver Web", "Mobile App", "Admin Console", "API Server", "Public Website"],
+    color: "from-blue-500/20 to-indigo-500/20",
+    borderColor: "border-blue-500/30",
+    accentColor: "text-blue-300",
+  },
+  {
+    title: "Ride with Me",
+    subtitle: "Mobile-First Ride Booking & Controlled Driver Network",
+    badge: "Pilot Product",
+    badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/30",
+    description:
+      "A founder-led ride-booking product built as a separate frontend with an isolated module inside the Confluence Ride backend. It supports route and fare estimates, phone verification, guest bookings, private rider tracking, driver availability, counteroffers, protected dispatch, partner enrollment and vehicle inspection, trip-state controls, WhatsApp notifications, and idempotent wallet settlement for completed paid rides.",
+    tech: ["React", "TypeScript", "Node.js", "Fastify", "PostgreSQL", "Playwright"],
+    links: {
+      live: null,
+      admin: null,
+      github: null,
+    },
+    apps: ["Public Booking", "Founder Workspace", "Driver Portal", "Backend Module"],
+    color: "from-amber-500/20 to-yellow-500/20",
+    borderColor: "border-amber-500/30",
+    accentColor: "text-amber-300",
+  },
+  {
     title: "DCarbon Platform",
     subtitle: "Carbon Credits & Climate Technology — Professional Work",
     badge: "Professional",
@@ -48,7 +102,7 @@ const projects = [
     links: {
       live: "https://dcarbon-website.vercel.app",
       admin: "https://d-carbon-admin.vercel.app",
-      github: "https://github.com/gloriousnetworker/DCarbon-project",
+      github: null,
     },
     apps: ["Main Platform", "Admin Dashboard", "Email CMS", "Strapi Backend"],
     color: "from-emerald-500/20 to-teal-500/20",
@@ -57,11 +111,11 @@ const projects = [
   },
   {
     title: "Corpers Connect",
-    subtitle: "Global Social Platform for Nigerian Corps Members — Founder & CEO",
+    subtitle: "Community Platform for Nigerian Corps Members — Founder & Product Engineer",
     badge: "Personal Venture",
     badgeColor: "bg-violet-500/20 text-violet-400 border-violet-500/30",
     description:
-      "A full-stack social media and chat platform I conceived and built from the ground up to connect Nigerian corps members nationwide. Features real-time messaging, community forums, event management, resource sharing, and a comprehensive admin dashboard with role-based access control. Serving as the go-to social hub for NYSC corps members across Nigeria.",
+      "I designed and built a community platform for Nigerian corps members with real-time messaging, community posts, and role-based administration. It spans web and mobile clients, an admin dashboard, a backend API, and a public website.",
     tech: [
       "Next.js",
       "TypeScript",
@@ -70,11 +124,11 @@ const projects = [
       "PostgreSQL",
     ],
     links: {
-      live: "https://corpersconnect.com.ng",
-      admin: "https://corpersconnectadmin.vercel.app",
-      github: "https://github.com/gloriousnetworker/corpers-connect",
+      live: "https://corpersconnect.vercel.app",
+      admin: null,
+      github: null,
     },
-    apps: ["User App", "Admin Dashboard", "Backend API", "Landing Page"],
+    apps: ["Web App", "Mobile App", "Admin Dashboard", "Backend API", "Public Website"],
     color: "from-violet-500/20 to-purple-500/20",
     borderColor: "border-violet-500/30",
     accentColor: "text-violet-400",
@@ -96,7 +150,7 @@ const projects = [
     links: {
       live: "https://einstein-s-cbt.vercel.app",
       admin: "https://waec-cbt-admin.vercel.app",
-      github: "https://github.com/gloriousnetworker/waec-cbt-simulator",
+      github: null,
     },
     apps: [
       "Student App",
@@ -223,21 +277,25 @@ export default function Projects() {
 
                     {/* Links */}
                     <div className="flex flex-wrap gap-3 pt-2">
-                      <a
-                        href={project.links.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-white/10 hover:bg-white/20 text-white transition-all duration-300"
-                      >
-                        {project.title === "CPG Network" ? (
-                          <FiYoutube />
-                        ) : (
-                          <FiExternalLink />
-                        )}
-                        {project.title === "CPG Network"
-                          ? "YouTube Channel"
-                          : "Live Demo"}
-                      </a>
+                      {project.links.live && (
+                        <a
+                          href={project.links.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-white/10 hover:bg-white/20 text-white transition-all duration-300"
+                        >
+                          {project.title === "CPG Network" ? (
+                            <FiYoutube />
+                          ) : (
+                            <FiExternalLink />
+                          )}
+                          {project.title === "CPG Network"
+                            ? "YouTube Channel"
+                            : project.title === "Rocks & Gardens Clinics HMS"
+                              ? "Prototype Demo"
+                              : "Project Website"}
+                        </a>
+                      )}
                       {project.links.admin && (
                         <a
                           href={project.links.admin}
