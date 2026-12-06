@@ -1,30 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { DM_Sans, Martian_Mono } from "next/font/google";
 import "./globals.css";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  style: ["normal", "italic"],
+  variable: "--font-main",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+const martianMono = Martian_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  variable: "--font-mono-face",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#6d28d9",
+  themeColor: "#062e2d",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  title: "Iniubong Udofot | Full-Stack Software Engineer",
+  title: "Iniubong Udofot | Product & Full-Stack Engineer",
   description:
-    "Full-stack software engineer building and deploying web applications in healthcare, mobility, climate technology, and education.",
+    "Product-focused full-stack engineer building production web applications across climate technology, healthcare, mobility, AI, and education.",
   keywords: [
     "Fullstack Developer",
     "React.js",
@@ -41,9 +42,9 @@ export const metadata: Metadata = {
     title: "IU Portfolio",
   },
   openGraph: {
-    title: "Iniubong Udofot | Full-Stack Software Engineer",
+    title: "Iniubong Udofot | Product & Full-Stack Engineer",
     description:
-      "Web application design, development, testing, and deployment with React, Next.js, TypeScript, Node.js, and PostgreSQL.",
+      "From product idea to production: architecture, frontend systems, full-stack delivery, testing, and launch.",
     type: "website",
     url: "https://gloriouslive.vercel.app",
   },
@@ -55,12 +56,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
+    <html lang="en" className={`${dmSans.variable} ${martianMono.variable}`}>
       <head>
         <link rel="apple-touch-icon" href="/icons/icon-192.svg" />
       </head>
       <body className="font-sans antialiased">
-        <div className="grain-overlay" />
         {children}
         <ServiceWorkerRegister />
       </body>

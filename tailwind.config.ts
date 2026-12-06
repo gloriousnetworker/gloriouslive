@@ -8,16 +8,33 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        brand: {
+          DEFAULT: "#039994",
+          hover: "#028580",
+          dark: "#056c69",
+          tint: "#e3f2ef",
+          mist: "#eef6f3",
+        },
+        deep: { DEFAULT: "#062e2d", 2: "#0a3d3b" },
+        night: "#041f1e",
+        ink: "#0b2b2a",
+        body: "#3d4a49",
+        muted: "#66706f",
+        line: "#e3e1d8",
+        surface: "#f1efe7",
+        paper: "#f8f7f2",
+        sun: { DEFAULT: "#ffe39a", 2: "#ffd56b" },
+        gold: { DEFAULT: "#f4b43f", tint: "#fbf1da" },
         dark: {
-          DEFAULT: "#0a0a0b",
-          100: "#111113",
-          200: "#18181b",
-          300: "#232329",
+          DEFAULT: "#062e2d",
+          100: "#0a3d3b",
+          200: "#041f1e",
+          300: "#0b2b2a",
         },
         accent: {
-          DEFAULT: "#6d28d9",
-          light: "#8b5cf6",
-          glow: "#a78bfa",
+          DEFAULT: "#039994",
+          light: "#14bdb4",
+          glow: "#ffe39a",
         },
         cyan: {
           400: "#22d3ee",
@@ -25,8 +42,13 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains)", "monospace"],
+        sans: ["var(--font-main)", "system-ui", "sans-serif"],
+        display: ["var(--font-main)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono-face)", "monospace"],
+      },
+      boxShadow: {
+        card: "0 1px 2px rgb(6 46 45 / 0.04), 0 10px 30px -16px rgb(6 46 45 / 0.16)",
+        float: "0 2px 4px rgb(6 46 45 / 0.04), 0 30px 60px -24px rgb(6 46 45 / 0.3)",
       },
       animation: {
         "fade-in": "fadeIn 0.6s ease-out forwards",
