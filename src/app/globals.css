@@ -66,6 +66,22 @@
 .animate-rail:hover { animation-play-state: paused; }
 @keyframes rail { to { transform: translateX(-50%); } }
 
+.hero-spotlight {
+  color: #ffd56b;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+  -webkit-mask-image: radial-gradient(circle 135px at var(--mx, -200px) var(--my, -200px), #000 0%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(circle 135px at var(--mx, -200px) var(--my, -200px), #000 0%, #000 35%, transparent 100%);
+}
+.hero-spotlight * { color: inherit !important; }
+.project-showcase { transition: transform .55s cubic-bezier(.22,1,.36,1), box-shadow .55s cubic-bezier(.22,1,.36,1); }
+.project-showcase:hover { transform: translateY(-5px); box-shadow: 0 30px 80px -32px rgb(6 46 45 / .42); }
+
+@media (hover: hover) {
+  .hero-spotlight-wrap:hover .hero-spotlight { opacity: 1; }
+}
+
 .closing-em { background: linear-gradient(90deg,#fff3c4,#ffd56b 50%,#f4b43f); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .range-brand { appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(to right,#039994 var(--p,50%),#e3e1d8 var(--p,50%)); outline: none; }
 .range-brand::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; border-radius: 999px; background: white; border: 2px solid #039994; box-shadow: 0 2px 10px rgb(6 46 45 / .25); cursor: grab; }

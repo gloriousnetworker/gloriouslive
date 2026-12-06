@@ -23,9 +23,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Iniubong Udofot | Product & Full-Stack Engineer",
+  title: "Iniubong Udofot | Product Engineer & Senior Software Engineer",
   description:
-    "Product-focused full-stack engineer building production web applications across climate technology, healthcare, mobility, AI, and education.",
+    "Product Engineer and Senior Software Engineer building production applications across climate technology, healthcare, mobility, AI, and education.",
   keywords: [
     "Fullstack Developer",
     "React.js",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     title: "IU Portfolio",
   },
   openGraph: {
-    title: "Iniubong Udofot | Product & Full-Stack Engineer",
+    title: "Iniubong Udofot | Product Engineer & Senior Software Engineer",
     description:
       "From product idea to production: architecture, frontend systems, full-stack delivery, testing, and launch.",
     type: "website",

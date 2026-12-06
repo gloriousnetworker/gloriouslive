@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   FiArrowRight,
   FiBriefcase,
@@ -19,6 +19,16 @@ import {
   FiZap,
 } from "react-icons/fi";
 import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+import {
+  SiFirebase,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPlaywright,
+  SiPostgresql,
+  SiReact,
+  SiStrapi,
+  SiTypescript,
+} from "react-icons/si";
 
 type Locale = "en" | "es";
 
@@ -30,7 +40,7 @@ const COPY = {
   en: {
     nav: { expertise: "Expertise", process: "How I work", work: "Work", about: "About", contact: "Contact", resume: "Résumé", proposal: "Get a proposal" },
     hero: {
-      eyebrow: "INIUBONG · PRODUCT & FULL-STACK ENGINEER",
+      eyebrow: "INIUBONG · PRODUCT ENGINEER & SENIOR SOFTWARE ENGINEER",
       before: "Complex product ideas,",
       accent: "shipped with clarity.",
       built: "Built from first workflow to production.",
@@ -49,7 +59,7 @@ const COPY = {
   es: {
     nav: { expertise: "Experiencia", process: "Cómo trabajo", work: "Proyectos", about: "Sobre mí", contact: "Contacto", resume: "Currículum", proposal: "Solicitar propuesta" },
     hero: {
-      eyebrow: "INIUBONG · INGENIERO DE PRODUCTO Y FULL-STACK",
+      eyebrow: "INIUBONG · INGENIERO DE PRODUCTO Y SOFTWARE SENIOR",
       before: "Ideas de producto complejas,",
       accent: "lanzadas con claridad.",
       built: "Desde el primer flujo hasta producción.",
@@ -83,9 +93,59 @@ const METRICS = [
 ];
 
 const WORK = [
-  { tag: "CLIMATE TECHNOLOGY", title: "DCarbon Platform", text: "A connected frontend ecosystem spanning the main platform, administration, email CMS and Strapi-powered content operations.", image: "/work/climate-infrastructure.png", href: "https://dcarbon-website-redesign.vercel.app/", meta: "4 connected applications" },
-  { tag: "HEALTHCARE", title: "Rocks & Gardens Clinics HMS", text: "A deployed hospital operations platform connecting reception, clinical care, laboratory, pharmacy, billing, inventory and reporting.", image: "/work/admin-operations.png", href: "https://rocks-n-gardens-clinics-hms.vercel.app", meta: "Production client system" },
-  { tag: "MOBILITY", title: "Confluence Ride", text: "A five-application mobility ecosystem covering rider and driver experiences, mobile, operations, public web and a TypeScript API.", image: "/work/commercial-workflow.png", href: "https://confluence-rider.vercel.app", meta: "Five-application ecosystem" },
+  {
+    number: "01",
+    tag: "CLIMATE TECHNOLOGY",
+    title: "DCarbon Platform",
+    text: "A solar REC platform that turns complex energy workflows into a clear commercial experience for property owners, installers, finance partners and buyers.",
+    image: "/work/product-dcarbon-live.png",
+    href: "https://dcarbon-website-redesign.vercel.app/",
+    meta: "4 connected applications",
+    capabilities: ["Multi-audience product journeys", "Admin and content operations", "Proposal-led conversion flows"],
+    stack: ["Next.js", "TypeScript", "Strapi"],
+    accent: "#ffe39a",
+    deep: "#073c38",
+    surface: "#dff1e9",
+  },
+  {
+    number: "02",
+    tag: "HEALTHCARE OPERATIONS",
+    title: "Rocks & Gardens Clinics HMS",
+    text: "A clinic command centre connecting reception, patient care, laboratory, pharmacy, billing, inventory, reporting and staff operations.",
+    image: "/work/product-hospital-live.png",
+    href: "https://rocks-n-gardens-clinics-hms.vercel.app",
+    meta: "Production client system",
+    capabilities: ["Role-aware clinical workflows", "Live operational visibility", "Billing and inventory coordination"],
+    stack: ["React", "TypeScript", "PostgreSQL"],
+    accent: "#6ee7c8",
+    deep: "#114b41",
+    surface: "#e7f6f1",
+  },
+  {
+    number: "03",
+    tag: "MOBILITY",
+    title: "Confluence Ride",
+    text: "A locally grounded mobility ecosystem spanning rider and driver experiences, operations, public web, mobile applications and a TypeScript API.",
+    image: "/work/product-confluence-live.png",
+    href: "https://confluence-rider.vercel.app",
+    meta: "Five-application ecosystem",
+    capabilities: ["Rider and driver journeys", "Operations and safety tooling", "Web, mobile and API delivery"],
+    stack: ["React", "Node.js", "TypeScript"],
+    accent: "#f9b928",
+    deep: "#102f2a",
+    surface: "#fff1c5",
+  },
+];
+
+const STACK = [
+  { name: "React", Icon: SiReact, color: "#61dafb" },
+  { name: "Next.js", Icon: SiNextdotjs, color: "#f8f8f8" },
+  { name: "TypeScript", Icon: SiTypescript, color: "#3178c6" },
+  { name: "Node.js", Icon: SiNodedotjs, color: "#68a063" },
+  { name: "PostgreSQL", Icon: SiPostgresql, color: "#66a5d9" },
+  { name: "Playwright", Icon: SiPlaywright, color: "#45ba4b" },
+  { name: "Strapi", Icon: SiStrapi, color: "#8e75ff" },
+  { name: "Firebase", Icon: SiFirebase, color: "#ffca28" },
 ];
 
 const FAQ = [
@@ -144,7 +204,7 @@ function Header({ locale, setLocale, onProposal }: { locale: Locale; setLocale: 
   const links = [[t.expertise, "#expertise"], [t.process, "#process"], [t.work, "#work"], [t.about, "#about"], [t.contact, "#contact"]] as const;
   return <header className={`sticky top-0 z-50 border-b bg-deep/95 backdrop-blur-md transition-shadow ${scrolled ? "border-white/10 shadow-[0_10px_30px_-18px_rgb(0_0_0/.6)]" : "border-white/5"}`}>
     <div className="container-x flex h-[76px] items-center justify-between gap-5">
-      <button onClick={() => scrollTo("#home")} className="flex items-center gap-3 text-left" aria-label="Iniubong Udofot home"><span className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/[.06] font-mono text-sm text-sun">IU</span><span className="hidden leading-tight text-white sm:block"><strong className="block font-medium">Iniubong Udofot</strong><span className="text-xs text-white/55">Product engineer</span></span></button>
+      <button onClick={() => scrollTo("#home")} className="flex items-center gap-3 text-left" aria-label="Iniubong Udofot home"><span className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/[.06] font-mono text-sm text-sun">IU</span><span className="hidden leading-tight text-white sm:block"><strong className="block font-medium">Iniubong Udofot</strong><span className="text-xs text-white/55">Product &amp; Senior Software Engineer</span></span></button>
       <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">{links.map(([label, href]) => <button key={href} onClick={() => scrollTo(href)} className="rounded-full px-3 py-2 text-[15px] text-white/80 transition hover:text-white">{label}</button>)}</nav>
       <div className="hidden items-center gap-3 lg:flex">
         <div className="flex items-center gap-1 rounded-full border border-white/15 p-1 pl-2.5"><FiGlobe className="text-white/60" />{(["es", "en"] as Locale[]).map((value) => <button key={value} onClick={() => setLocale(value)} className={`rounded-full px-2.5 py-1 font-mono text-[12px] uppercase ${locale === value ? "bg-white/15 text-white" : "text-white/55"}`}>{value}</button>)}</div>
@@ -163,15 +223,26 @@ function Header({ locale, setLocale, onProposal }: { locale: Locale; setLocale: 
 function Hero({ locale, onProposal }: { locale: Locale; onProposal: (context?: string) => void }) {
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(true);
+  const headlineRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const t = COPY[locale].hero;
   useEffect(() => { if (!auto || reduce) return; const id = setInterval(() => setActive((i) => (i + 1) % PANELS.length), 5200); return () => clearInterval(id); }, [auto, reduce]);
   const open = (i: number) => { setAuto(false); setActive(i); };
   const panel = PANELS[active];
+  const moveSpotlight = (event: React.MouseEvent<HTMLDivElement>) => {
+    const bounds = headlineRef.current?.getBoundingClientRect();
+    if (!bounds || !headlineRef.current) return;
+    headlineRef.current.style.setProperty("--mx", `${event.clientX - bounds.left}px`);
+    headlineRef.current.style.setProperty("--my", `${event.clientY - bounds.top}px`);
+  };
+  const dynamicPhrase = panel.phrase[locale === "en" ? 0 : 1];
   return <section id="home" className="on-dark relative overflow-hidden bg-deep text-white">
     <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(1200px_500px_at_15%_-10%,rgb(3_153_148/.28),transparent_60%),radial-gradient(900px_420px_at_95%_0%,rgb(255_213_107/.12),transparent_60%)]" />
     <div className="container-x relative pb-10 pt-12 sm:pt-16">
-      <Reveal><p className="eyebrow text-white/80">{t.eyebrow}</p><h1 className="mt-4 max-w-[1120px] text-[40px] font-normal leading-[1.04] text-white sm:text-[58px] lg:text-[68px]" style={{ letterSpacing: "-.045em" }}>{t.before} <em className="accent-phrase">{t.accent}</em><br /><span className="text-white/90">{t.built}</span> <span className="text-sun">{panel.phrase[locale === "en" ? 0 : 1]}.</span></h1></Reveal>
+      <Reveal><p className="eyebrow text-white/80">{t.eyebrow}</p><div ref={headlineRef} onMouseMove={moveSpotlight} onMouseLeave={() => { headlineRef.current?.style.setProperty("--mx", "-200px"); headlineRef.current?.style.setProperty("--my", "-200px"); }} className="hero-spotlight-wrap relative mt-4 max-w-[1120px]">
+        <h1 className="text-[40px] font-normal leading-[1.04] text-white sm:text-[58px] lg:text-[68px]" style={{ letterSpacing: "-.045em" }}>{t.before} <em className="accent-phrase">{t.accent}</em><br /><span className="text-white/90">{t.built}</span>{" "}<AnimatePresence mode="wait" initial={false}><motion.span key={`${locale}-${panel.key}`} initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(7px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)", textShadow: "0 0 28px rgba(255,213,107,.28)" }} exit={reduce ? undefined : { opacity: 0, y: -10, filter: "blur(5px)" }} transition={{ duration: reduce ? 0 : .48, ease: [.22, 1, .36, 1] }} className="inline-block text-sun">{dynamicPhrase}.</motion.span></AnimatePresence></h1>
+        <div aria-hidden="true" className="hero-spotlight absolute inset-0 text-[40px] font-normal leading-[1.04] sm:text-[58px] lg:text-[68px]" style={{ letterSpacing: "-.045em" }}>{t.before} <em className="font-medium italic">{t.accent}</em><br />{t.built} {dynamicPhrase}.</div>
+      </div></Reveal>
       <div className="-mx-5 mt-7 flex gap-2 overflow-x-auto px-5 pb-1 md:hidden">{PANELS.map((p, i) => <button key={p.key} onClick={() => open(i)} className={`flex-none rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider ${i === active ? "border-sun bg-sun text-deep" : "border-white/20 text-white/75"}`}>{p.label[locale === "en" ? 0 : 1]}</button>)}</div>
       <Reveal delay={.12} className="mt-6 flex h-[440px] gap-[3px] overflow-hidden rounded-[18px] md:mt-10 lg:h-[460px]">{PANELS.map((p, i) => { const on = i === active; return <div key={p.key} onMouseEnter={() => open(i)} className={`group relative min-w-0 overflow-hidden bg-night transition-[flex-grow] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${on ? "flex flex-[7]" : "hidden flex-[1] md:flex"}`}>
         <Image src={p.image} alt={`${p.label[0]} project interface`} fill priority={i < 2} sizes="(max-width:768px) 100vw, 70vw" className={`object-cover transition duration-700 ${on ? "scale-100" : "scale-110 brightness-[.45] saturate-[.5]"}`} />
@@ -186,8 +257,7 @@ function Hero({ locale, onProposal }: { locale: Locale; onProposal: (context?: s
 }
 
 function TrustRail() {
-  const items = ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Playwright", "Strapi", "Firebase"];
-  return <section className="overflow-hidden border-b border-line bg-paper py-7"><div className="container-x flex items-center gap-10"><p className="w-[170px] flex-none font-mono text-[11px] uppercase tracking-[.08em] text-muted">Trusted production stack</p><div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"><div className="animate-rail flex w-max items-center gap-14">{[...items, ...items].map((item, i) => <span key={`${item}-${i}`} className="text-[19px] font-medium text-ink/45 transition hover:text-brand-dark">{item}</span>)}</div></div></div></section>;
+  return <section className="overflow-hidden border-b border-line bg-[#071f1e] py-6 text-white"><div className="container-x flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-10"><p className="w-[170px] flex-none font-mono text-[11px] uppercase leading-5 tracking-[.08em] text-white/55">Trusted production stack</p><div className="min-w-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"><div className="animate-rail flex w-max items-center gap-4">{[...STACK, ...STACK].map(({ name, Icon, color }, i) => <span key={`${name}-${i}`} className="group inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[.055] py-2 pl-2.5 pr-4 text-sm font-medium text-white/70 transition hover:border-white/25 hover:bg-white/10 hover:text-white"><span className="grid h-8 w-8 place-items-center rounded-full bg-white/[.08]"><Icon size={18} style={{ color }} /></span>{name}</span>)}</div></div></div></section>;
 }
 
 function Metrics({ locale }: { locale: Locale }) {
@@ -222,7 +292,12 @@ function AtWork({ locale }: { locale: Locale }) {
 }
 
 function Work() {
-  return <section id="work" className="bg-[linear-gradient(#fff1bf,#fff8e3_42%,#fff)] py-24 sm:py-32"><div className="container-x"><Reveal><p className="eyebrow">{COPY.en.work.eyebrow}</p><h2 className="h-section mt-5">{COPY.en.work.title} <em className="accent-phrase">{COPY.en.work.accent}</em></h2><p className="mt-4 font-mono text-[9px] uppercase tracking-[.1em] text-muted">{COPY.en.work.note}</p></Reveal><div className="mt-12 grid gap-6 lg:grid-cols-3">{WORK.map((item, i) => <Reveal key={item.title} delay={i * .08}><article className="problem-card group overflow-hidden rounded-[22px] border border-line bg-white shadow-card"><div className="relative h-[240px] overflow-hidden"><Image src={item.image} alt={`${item.title} interface`} fill sizes="(max-width:1024px) 100vw, 33vw" className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]" /><div className="absolute inset-0 bg-gradient-to-t from-night/80 via-transparent to-transparent" /><span className="absolute bottom-4 left-4 rounded-full border border-white/25 bg-night/55 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-white backdrop-blur">{item.tag}</span></div><div className="p-6"><p className="font-mono text-[10px] uppercase tracking-wider text-brand-dark">{item.meta}</p><h3 className="mt-3 text-[26px] font-normal leading-tight text-ink">{item.title}</h3><p className="mt-4 text-[15px] leading-7 text-body">{item.text}</p><a href={item.href} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-brand-dark hover:text-brand">View project <FiExternalLink /></a></div></article></Reveal>)}</div></div></section>;
+  return <section id="work" className="bg-[linear-gradient(#fff1bf,#fff8e3_24%,#fff_72%)] py-24 sm:py-32"><div className="container-x"><Reveal><p className="eyebrow">{COPY.en.work.eyebrow}</p><h2 className="h-section mt-5">{COPY.en.work.title} <em className="accent-phrase">{COPY.en.work.accent}</em></h2><p className="mt-4 font-mono text-[9px] uppercase tracking-[.1em] text-muted">{COPY.en.work.note}</p></Reveal><div className="mt-12 space-y-7">{WORK.map((item, i) => <Reveal key={item.title} delay={i * .06}><a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${item.title} live product`} className="project-showcase group block overflow-hidden rounded-[28px] border bg-white shadow-card focus-visible:outline-offset-4" style={{ borderColor: `${item.deep}24` }}><article className="grid lg:min-h-[500px] lg:grid-cols-[1.18fr_.82fr]">
+    <div className={`relative flex min-h-[320px] items-center overflow-hidden p-4 sm:min-h-[420px] sm:p-7 lg:min-h-0 ${i % 2 ? "lg:order-2" : ""}`} style={{ background: `radial-gradient(circle at 20% 15%, ${item.accent}70, transparent 42%), linear-gradient(145deg, ${item.surface}, ${item.deep})` }}><span className="absolute left-5 top-5 font-mono text-[10px] uppercase tracking-[.14em] text-white/75">LIVE PRODUCT · {item.number}</span><div className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full border border-white/15" /><div className="absolute -bottom-10 -right-4 h-40 w-40 rounded-full border border-white/20" />
+      <div className="relative mt-7 w-full overflow-hidden rounded-[16px] border border-white/25 bg-[#071f1e] shadow-[0_35px_80px_-24px_rgb(0_0_0/.58)] transition duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-1 group-hover:scale-[1.015]"><div className="flex h-9 items-center justify-between border-b border-white/10 bg-[#082725] px-3"><span className="flex gap-1.5"><span className="h-2 w-2 rounded-full bg-[#ff7b70]" /><span className="h-2 w-2 rounded-full bg-[#ffd56b]" /><span className="h-2 w-2 rounded-full bg-[#63d7bd]" /></span><span className="max-w-[62%] truncate rounded-full bg-white/[.07] px-3 py-1 font-mono text-[8px] text-white/45">{item.href.replace("https://", "")}</span><FiExternalLink className="text-white/40" size={12} /></div><div className="relative aspect-[16/10] overflow-hidden bg-white"><Image src={item.image} alt={`${item.title} live interface`} fill sizes="(max-width:1024px) 100vw, 58vw" className="object-cover object-top transition-transform duration-[1800ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.025]" /></div></div>
+    </div>
+    <div className={`flex flex-col justify-between p-7 sm:p-10 lg:p-12 ${i % 2 ? "lg:order-1" : ""}`}><div><div className="flex items-center justify-between gap-4"><span className="rounded-full px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider" style={{ backgroundColor: item.surface, color: item.deep }}>{item.tag}</span><span className="font-mono text-[11px] text-muted">{item.number} / 03</span></div><p className="mt-8 font-mono text-[10px] uppercase tracking-[.12em]" style={{ color: item.deep }}>{item.meta}</p><h3 className="mt-3 text-[32px] font-normal leading-[1.03] text-ink sm:text-[38px]">{item.title}</h3><p className="mt-5 text-[16px] leading-7 text-body">{item.text}</p><ul className="mt-7 space-y-3">{item.capabilities.map((capability) => <li key={capability} className="flex items-center gap-3 text-sm text-ink/80"><span className="grid h-6 w-6 flex-none place-items-center rounded-full" style={{ backgroundColor: item.surface, color: item.deep }}><FiCheck size={13} /></span>{capability}</li>)}</ul><div className="mt-7 flex flex-wrap gap-2">{item.stack.map((technology) => <span key={technology} className="rounded-full border border-line bg-paper px-3 py-1.5 font-mono text-[9px] uppercase tracking-wider text-muted">{technology}</span>)}</div></div><div className="mt-9 flex items-center justify-between border-t border-line pt-6"><span className="text-sm font-medium" style={{ color: item.deep }}>Open live product</span><span className="grid h-11 w-11 place-items-center rounded-full text-white transition duration-500 group-hover:rotate-[-10deg] group-hover:scale-110" style={{ backgroundColor: item.deep }}><FiArrowRight /></span></div></div>
+  </article></a></Reveal>)}</div></div></section>;
 }
 
 function Proposal({ locale, onProposal }: { locale: Locale; onProposal: (context: string) => void }) {
@@ -252,7 +327,7 @@ function Closing({ locale, onProposal }: { locale: Locale; onProposal: () => voi
 
 function Footer({ locale, onProposal }: { locale: Locale; onProposal: () => void }) {
   const t = COPY[locale].nav;
-  return <footer className="bg-[radial-gradient(70%_80%_at_50%_40%,#0d4a47,#052322_72%)] pb-8 pt-20 text-[#e6f2f0]/85 sm:pt-24"><div className="container-x"><div className="grid gap-12 lg:grid-cols-[1.15fr_repeat(3,1fr)]"><div><div className="flex items-center gap-3"><span className="grid h-12 w-12 place-items-center rounded-full border border-white/20 font-mono text-sm text-sun">IU</span><span><strong className="block text-xl font-medium text-white">Iniubong Udofot</strong><span className="text-sm text-white/55">Product & full-stack engineer</span></span></div><p className="mt-5 text-[22px] leading-tight font-medium text-white">From idea to production.</p><button onClick={onProposal} className="mt-6 rounded-full bg-gradient-to-b from-[#fff6d6] to-sun px-6 py-3 font-medium text-deep shadow-[0_0_28px_rgb(255_213_107/.3)]">{t.proposal}</button></div>
+  return <footer className="bg-[radial-gradient(70%_80%_at_50%_40%,#0d4a47,#052322_72%)] pb-8 pt-20 text-[#e6f2f0]/85 sm:pt-24"><div className="container-x"><div className="grid gap-12 lg:grid-cols-[1.15fr_repeat(3,1fr)]"><div><div className="flex items-center gap-3"><span className="grid h-12 w-12 place-items-center rounded-full border border-white/20 font-mono text-sm text-sun">IU</span><span><strong className="block text-xl font-medium text-white">Iniubong Udofot</strong><span className="text-sm text-white/55">Product Engineer &amp; Senior Software Engineer</span></span></div><p className="mt-5 text-[22px] leading-tight font-medium text-white">From idea to production.</p><button onClick={onProposal} className="mt-6 rounded-full bg-gradient-to-b from-[#fff6d6] to-sun px-6 py-3 font-medium text-deep shadow-[0_0_28px_rgb(255_213_107/.3)]">{t.proposal}</button></div>
     <nav><h3 className="font-mono text-[11px] font-normal uppercase tracking-wider text-white/50">Explore</h3><ul className="mt-5 space-y-3.5 text-[15px]">{[[t.work,"#work"],[t.process,"#process"],[t.about,"#about"],[t.contact,"#contact"]].map(([label,href]) => <li key={href}><button onClick={() => scrollTo(href)} className="hover:text-white">{label}</button></li>)}</ul></nav>
     <nav><h3 className="font-mono text-[11px] font-normal uppercase tracking-wider text-white/50">Connect</h3><ul className="mt-5 space-y-3.5 text-[15px]"><li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="mailto:iniubongudofot2000@gmail.com">Email</a></li></ul></nav>
     <nav><h3 className="font-mono text-[11px] font-normal uppercase tracking-wider text-white/50">Documents</h3><ul className="mt-5 space-y-3.5 text-[15px]"><li><a href="/resume">Online résumé</a></li><li><a href="/RESUME.pdf" download>Download PDF</a></li><li><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">Project archive</a></li></ul></nav></div>
