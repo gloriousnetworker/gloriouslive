@@ -9,6 +9,7 @@ import {
   FiCheck,
   FiCode,
   FiExternalLink,
+  FiGithub,
   FiGlobe,
   FiLayers,
   FiMenu,
@@ -78,11 +79,56 @@ const COPY = {
 } as const;
 
 const PANELS = [
-  { key: "product", label: ["Product systems", "Sistemas de producto"], phrase: ["ambitious digital products", "productos digitales ambiciosos"], image: "/work/email-command-center.png", href: "#work", bullets: ["Architect connected workflows", "Build production interfaces", "Validate every release"] },
-  { key: "climate", label: ["Climate tech", "Tecnología climática"], phrase: ["climate infrastructure", "infraestructura climática"], image: "/work/climate-infrastructure.png", href: "#work", bullets: ["Translate complex operations", "Connect data and decisions", "Make systems auditable"] },
-  { key: "platform", label: ["Platform ops", "Operaciones"], phrase: ["operational platforms", "plataformas operativas"], image: "/work/admin-operations.png", href: "#process", bullets: ["Map roles and permissions", "Design admin workflows", "Ship safely"] },
-  { key: "workflow", label: ["Frontend systems", "Sistemas frontend"], phrase: ["frontend ecosystems", "ecosistemas frontend"], image: "/work/commercial-workflow.png", href: "#work", bullets: ["Create reusable systems", "Handle complex state", "Keep UX understandable"] },
-  { key: "ai", label: ["AI & automation", "IA y automatización"], phrase: ["AI-enabled workflows", "flujos con IA"], image: "/work/operator-workflow.png", href: "#contact", bullets: ["Integrate intelligent tools", "Design human checkpoints", "Measure the outcome"] },
+  {
+    key: "hospital",
+    label: ["Rocks & Gardens HMS", "Sistema hospitalario"],
+    phrase: ["operational platforms", "plataformas operativas"],
+    overview: "A connected hospital management system for clinical, financial and operational work across the clinic.",
+    image: "/work/product-hospital-live.png",
+    live: "https://rocks-n-gardens-clinics-hms.vercel.app",
+    repo: "https://github.com/gloriousnetworker/rocks-n-gardens-clinics-hms-prototype",
+    bullets: ["Clinical and patient workflows", "Laboratory, pharmacy and inventory", "Billing, reporting and role controls"],
+  },
+  {
+    key: "confluence",
+    label: ["Confluence Ride", "Confluence Ride"],
+    phrase: ["mobility ecosystems", "ecosistemas de movilidad"],
+    overview: "A five-application mobility platform connecting riders, drivers, operations, mobile and a TypeScript API.",
+    image: "/work/product-confluence-live.png",
+    live: "https://confluence-rider.vercel.app",
+    repo: "https://github.com/gloriousnetworker/confluence-rider-website",
+    bullets: ["Rider and driver experiences", "KYC, booking and trip operations", "Safety, payments and administration"],
+  },
+  {
+    key: "ride-with-me",
+    label: ["Ride With Me", "Ride With Me"],
+    phrase: ["controlled ride booking", "reservas de viajes controladas"],
+    overview: "A mobile-first pilot for guest booking, controlled driver matching, counteroffers and protected settlement.",
+    image: "/work/ride-with-me-overview.svg",
+    live: null,
+    repo: "https://github.com/gloriousnetworker/confluence-rider-server",
+    bullets: ["Route and fare estimates", "Driver availability and counteroffers", "Dispatch, tracking and settlement"],
+  },
+  {
+    key: "dcarbon",
+    label: ["DCarbon Platform", "Plataforma DCarbon"],
+    phrase: ["climate infrastructure", "infraestructura climática"],
+    overview: "A solar REC ecosystem serving property owners, installers, finance partners, buyers and platform operators.",
+    image: "/work/product-dcarbon-live.png",
+    live: "https://dcarbon-website-redesign.vercel.app",
+    repo: "https://github.com/gloriousnetworker/dcarbon-website-redesign",
+    bullets: ["Multi-audience product journeys", "Administration and content operations", "Proposal-led conversion flows"],
+  },
+  {
+    key: "corpers-connect",
+    label: ["Corpers Connect", "Corpers Connect"],
+    phrase: ["digital communities", "comunidades digitales"],
+    overview: "An all-in-one community platform for Nigerian corps members to connect, trade and navigate service year.",
+    image: "/work/product-corpers-connect-live.png",
+    live: "https://corpersconnect.vercel.app",
+    repo: "https://github.com/gloriousnetworker/corpers-connect-website",
+    bullets: ["Community posts and messaging", "Marketplace and opportunities", "Web, mobile and administration"],
+  },
 ] as const;
 
 const METRICS = [
@@ -223,32 +269,63 @@ function Header({ locale, setLocale, onProposal }: { locale: Locale; setLocale: 
 function Hero({ locale, onProposal }: { locale: Locale; onProposal: (context?: string) => void }) {
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(true);
+  const [intro, setIntro] = useState<"checking" | "typing" | "done">("checking");
+  const [typedCount, setTypedCount] = useState(0);
   const headlineRef = useRef<HTMLDivElement>(null);
+  const typingStartedAtRef = useRef<number | null>(null);
   const reduce = useReducedMotion();
   const t = COPY[locale].hero;
-  useEffect(() => { if (!auto || reduce) return; const id = setInterval(() => setActive((i) => (i + 1) % PANELS.length), 5200); return () => clearInterval(id); }, [auto, reduce]);
-  const open = (i: number) => { setAuto(false); setActive(i); };
   const panel = PANELS[active];
+  const dynamicPhrase = panel.phrase[locale === "en" ? 0 : 1];
+  const headlineSegments = [t.before, t.accent, t.built, `${dynamicPhrase}.`];
+  const segmentEnds = headlineSegments.reduce<number[]>((ends, segment) => [...ends, (ends.at(-1) ?? 0) + segment.length], []);
+  const totalHeadlineLength = segmentEnds.at(-1) ?? 0;
+  const visibleSegment = (index: number) => intro === "done" ? headlineSegments[index] : headlineSegments[index].slice(0, Math.max(0, typedCount - (segmentEnds[index - 1] ?? 0)));
+  const caretAfter = intro === "typing" ? Math.min(headlineSegments.length - 1, segmentEnds.findIndex((end) => typedCount < end) === -1 ? headlineSegments.length - 1 : segmentEnds.findIndex((end) => typedCount < end)) : -1;
+  useEffect(() => {
+    if (reduce || localStorage.getItem("iu-hero-intro-seen")) {
+      setIntro("done");
+      return;
+    }
+    setTypedCount(0);
+    typingStartedAtRef.current = performance.now();
+    setIntro("typing");
+  }, [reduce]);
+  useEffect(() => {
+    if (intro !== "typing") return;
+    const id = window.setInterval(() => {
+      const startedAt = typingStartedAtRef.current ?? performance.now();
+      const nextCount = Math.min(totalHeadlineLength, Math.floor((performance.now() - startedAt) / 22));
+      setTypedCount(nextCount);
+      if (nextCount >= totalHeadlineLength) {
+        window.clearInterval(id);
+        localStorage.setItem("iu-hero-intro-seen", "true");
+        setIntro("done");
+      }
+    }, 45);
+    return () => window.clearInterval(id);
+  }, [intro, totalHeadlineLength]);
+  useEffect(() => { if (!auto || reduce || intro !== "done") return; const id = setInterval(() => setActive((i) => (i + 1) % PANELS.length), 5200); return () => clearInterval(id); }, [auto, intro, reduce]);
+  const open = (i: number) => { setAuto(false); setActive(i); };
   const moveSpotlight = (event: React.MouseEvent<HTMLDivElement>) => {
     const bounds = headlineRef.current?.getBoundingClientRect();
     if (!bounds || !headlineRef.current) return;
     headlineRef.current.style.setProperty("--mx", `${event.clientX - bounds.left}px`);
     headlineRef.current.style.setProperty("--my", `${event.clientY - bounds.top}px`);
   };
-  const dynamicPhrase = panel.phrase[locale === "en" ? 0 : 1];
   return <section id="home" className="on-dark relative overflow-hidden bg-deep text-white">
     <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(1200px_500px_at_15%_-10%,rgb(3_153_148/.28),transparent_60%),radial-gradient(900px_420px_at_95%_0%,rgb(255_213_107/.12),transparent_60%)]" />
     <div className="container-x relative pb-10 pt-12 sm:pt-16">
       <Reveal><p className="eyebrow text-white/80">{t.eyebrow}</p><div ref={headlineRef} onMouseMove={moveSpotlight} onMouseLeave={() => { headlineRef.current?.style.setProperty("--mx", "-200px"); headlineRef.current?.style.setProperty("--my", "-200px"); }} className="hero-spotlight-wrap relative mt-4 max-w-[1120px]">
-        <h1 className="text-[40px] font-normal leading-[1.04] text-white sm:text-[58px] lg:text-[68px]" style={{ letterSpacing: "-.045em" }}>{t.before} <em className="accent-phrase">{t.accent}</em><br /><span className="text-white/90">{t.built}</span>{" "}<AnimatePresence mode="wait" initial={false}><motion.span key={`${locale}-${panel.key}`} initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(7px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)", textShadow: "0 0 28px rgba(255,213,107,.28)" }} exit={reduce ? undefined : { opacity: 0, y: -10, filter: "blur(5px)" }} transition={{ duration: reduce ? 0 : .48, ease: [.22, 1, .36, 1] }} className="inline-block text-sun">{dynamicPhrase}.</motion.span></AnimatePresence></h1>
-        <div aria-hidden="true" className="hero-spotlight absolute inset-0 text-[40px] font-normal leading-[1.04] sm:text-[58px] lg:text-[68px]" style={{ letterSpacing: "-.045em" }}>{t.before} <em className="font-medium italic">{t.accent}</em><br />{t.built} {dynamicPhrase}.</div>
+        <h1 className="min-h-[3.12em] text-[40px] font-normal leading-[1.04] text-white sm:text-[58px] lg:text-[68px]" style={{ letterSpacing: "-.045em" }}>{visibleSegment(0)}{caretAfter === 0 && <span className="type-caret" />}{" "}<em className="accent-phrase">{visibleSegment(1)}{caretAfter === 1 && <span className="type-caret" />}</em><br /><span className="text-white/90">{visibleSegment(2)}{caretAfter === 2 && <span className="type-caret" />}</span>{" "}{intro === "done" ? <AnimatePresence mode="wait" initial={false}><motion.span key={`${locale}-${panel.key}`} initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(7px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)", textShadow: "0 0 28px rgba(255,213,107,.28)" }} exit={reduce ? undefined : { opacity: 0, y: -10, filter: "blur(5px)" }} transition={{ duration: reduce ? 0 : .48, ease: [.22, 1, .36, 1] }} className="inline-block text-sun">{visibleSegment(3)}</motion.span></AnimatePresence> : <span className="text-sun">{visibleSegment(3)}{caretAfter === 3 && <span className="type-caret" />}</span>}</h1>
+        <div aria-hidden="true" className="hero-spotlight absolute inset-0 text-[40px] font-normal leading-[1.04] sm:text-[58px] lg:text-[68px]" style={{ letterSpacing: "-.045em" }}>{visibleSegment(0)} <em className="font-medium italic">{visibleSegment(1)}</em><br />{visibleSegment(2)} {visibleSegment(3)}</div>
       </div></Reveal>
       <div className="-mx-5 mt-7 flex gap-2 overflow-x-auto px-5 pb-1 md:hidden">{PANELS.map((p, i) => <button key={p.key} onClick={() => open(i)} className={`flex-none rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider ${i === active ? "border-sun bg-sun text-deep" : "border-white/20 text-white/75"}`}>{p.label[locale === "en" ? 0 : 1]}</button>)}</div>
       <Reveal delay={.12} className="mt-6 flex h-[440px] gap-[3px] overflow-hidden rounded-[18px] md:mt-10 lg:h-[460px]">{PANELS.map((p, i) => { const on = i === active; return <div key={p.key} onMouseEnter={() => open(i)} className={`group relative min-w-0 overflow-hidden bg-night transition-[flex-grow] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${on ? "flex flex-[7]" : "hidden flex-[1] md:flex"}`}>
         <Image src={p.image} alt={`${p.label[0]} project interface`} fill priority={i < 2} sizes="(max-width:768px) 100vw, 70vw" className={`object-cover transition duration-700 ${on ? "scale-100" : "scale-110 brightness-[.45] saturate-[.5]"}`} />
         <div className={`absolute inset-0 ${on ? "bg-gradient-to-t from-night/90 via-night/10 to-night/25" : "bg-deep/45"}`} />
         {!on && <button onClick={() => open(i)} className="absolute inset-0 flex flex-col items-center justify-end gap-6 pb-6"><span className="rotate-180 text-[18px] whitespace-nowrap text-white [writing-mode:vertical-rl]">{p.label[locale === "en" ? 0 : 1]}</span><span className="grid h-10 w-10 place-items-center rounded-full border border-white/40 text-white"><FiArrowRight /></span></button>}
-        {on && <><span className="absolute left-6 top-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-night/55 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider backdrop-blur"><span className="h-1.5 w-1.5 rounded-full bg-sun" />{p.label[locale === "en" ? 0 : 1]}</span><motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="absolute bottom-4 left-4 right-4 max-w-[440px] rounded-2xl border border-white/15 bg-night/65 p-5 backdrop-blur-xl sm:bottom-6 sm:left-6 sm:right-auto"><p className="font-mono text-[11px] uppercase tracking-wider text-white/60">INIUBONG · {p.label[0]}</p><ul className="mt-3 space-y-2">{p.bullets.map((bullet) => <li key={bullet} className="flex items-center gap-3 text-[15px] text-white/85"><span className="h-3 w-3 rounded-full border-2 border-sun/80" />{bullet}</li>)}</ul><button onClick={() => scrollTo(p.href)} className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 py-2 pl-4 pr-2 text-sm hover:bg-white/20">View the work <span className="grid h-7 w-7 place-items-center rounded-full bg-white/90 text-deep"><FiArrowRight /></span></button></motion.div></>}
+        {on && <><span className="absolute left-6 top-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-night/55 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider backdrop-blur"><span className="h-1.5 w-1.5 rounded-full bg-sun" />{p.label[locale === "en" ? 0 : 1]}</span><motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="absolute bottom-4 left-4 right-4 max-w-[490px] rounded-2xl border border-white/15 bg-night/70 p-5 backdrop-blur-xl sm:bottom-6 sm:left-6 sm:right-auto"><p className="font-mono text-[11px] uppercase tracking-wider text-white/60">PRODUCT OVERVIEW · {p.label[0]}</p><p className="mt-3 text-sm leading-5 text-white/75">{p.overview}</p><ul className="mt-3 space-y-2">{p.bullets.map((bullet) => <li key={bullet} className="flex items-center gap-3 text-[14px] text-white/85"><span className="h-3 w-3 flex-none rounded-full border-2 border-sun/80" />{bullet}</li>)}</ul><div className="mt-5 flex items-center gap-2"><a href={p.live ?? p.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 py-2 pl-4 pr-2 text-sm hover:bg-white/20">{p.live ? "Open live product" : "Open product code"}<span className="grid h-7 w-7 place-items-center rounded-full bg-white/90 text-deep"><FiArrowRight /></span></a>{p.live && <a href={p.repo} target="_blank" rel="noopener noreferrer" aria-label={`Open ${p.label[0]} GitHub repository`} className="grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20"><FiGithub size={18} /></a>}</div></motion.div></>}
       </div>; })}</Reveal>
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center"><p className="max-w-3xl text-[17px] leading-7 text-white/75 sm:text-[19px] sm:leading-8">{t.lead}</p><button onClick={() => onProposal(panel.label[0])} className="inline-flex items-center justify-center gap-2 self-start rounded-full bg-sun px-7 py-4 text-[17px] text-deep shadow-[0_0_40px_-8px_rgb(255_227_154/.6)] hover:bg-sun-2">{t.cta}<FiArrowRight /></button></div>
       <div className="mt-8 font-mono text-[10px] uppercase tracking-[.1em] text-white/45 sm:text-[11px]">{t.micro}</div>
