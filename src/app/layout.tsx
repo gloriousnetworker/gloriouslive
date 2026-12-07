@@ -17,7 +17,7 @@ const martianMono = Martian_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#062e2d",
+  themeColor: "#0b1733",
   width: "device-width",
   initialScale: 1,
 };

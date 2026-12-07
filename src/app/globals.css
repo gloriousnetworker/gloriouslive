@@ -7,16 +7,16 @@
   html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
   body {
     margin: 0;
-    background: #f8f7f2;
-    color: #3d4a49;
+    background: #f7f9fd;
+    color: #40506f;
     font-family: var(--font-main), ui-sans-serif, system-ui, sans-serif;
     text-rendering: optimizeLegibility;
     font-feature-settings: "ss01", "ss02";
     overflow-x: hidden;
   }
-  h1, h2, h3, h4 { color: #0b2b2a; letter-spacing: -0.025em; }
-  ::selection { background: #ffe39a; color: #062e2d; }
-  :focus-visible { outline: 2px solid #039994; outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3, h4 { color: #101b35; letter-spacing: -0.025em; }
+  ::selection { background: #c9d7ff; color: #0b1733; }
+  :focus-visible { outline: 2px solid #365cf5; outline-offset: 3px; border-radius: 6px; }
 }
 
 @layer components {
@@ -34,11 +34,11 @@
 
 .dark-section {
   background:
-    radial-gradient(60% 70% at 90% 0%, rgb(3 153 148 / .22), transparent 70%),
-    linear-gradient(#062e2d, #041f1e);
+    radial-gradient(60% 70% at 90% 0%, rgb(54 92 245 / .28), transparent 70%),
+    linear-gradient(#0b1733, #070e20);
 }
 .grid-bg {
-  background-image: linear-gradient(to right, rgb(3 153 148 / .06) 1px, transparent 1px), linear-gradient(to bottom, rgb(3 153 148 / .06) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgb(54 92 245 / .07) 1px, transparent 1px), linear-gradient(to bottom, rgb(54 92 245 / .07) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 .closing-grid {
@@ -50,12 +50,12 @@
 .problem-card { position: relative; transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s cubic-bezier(.22,1,.36,1), border-color .45s cubic-bezier(.22,1,.36,1); }
 .problem-card::before {
   content: ""; position: absolute; inset: -2px; padding: 2px; border-radius: inherit;
-  background: conic-gradient(from var(--card-angle), #ffd56b 0deg, #ffd56b 250deg, #fff 305deg, #ffd56b 350deg);
+  background: conic-gradient(from var(--card-angle), #365cf5 0deg, #9fb7ff 250deg, #fff 305deg, #365cf5 350deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
   opacity: 0; pointer-events: none; transition: opacity .35s ease; z-index: 3;
 }
-.problem-card:hover { transform: translateY(-5px); border-color: transparent; box-shadow: 0 0 0 5px rgb(255 213 107 / .2), 0 0 38px 7px rgb(255 213 107 / .34), 0 24px 50px rgb(6 46 45 / .12); }
+.problem-card:hover { transform: translateY(-5px); border-color: transparent; box-shadow: 0 0 0 5px rgb(54 92 245 / .12), 0 0 38px 7px rgb(54 92 245 / .22), 0 24px 50px rgb(11 23 51 / .14); }
 .problem-card:hover::before { opacity: 1; animation: card-spin 3.2s linear infinite; }
 @keyframes card-spin { to { --card-angle: 360deg; } }
 
@@ -67,7 +67,7 @@
 @keyframes rail { to { transform: translateX(-50%); } }
 
 .hero-spotlight {
-  color: #ffd56b;
+  color: #9fb7ff;
   opacity: 0;
   pointer-events: none;
   transition: opacity .35s ease;
@@ -76,15 +76,51 @@
 }
 .hero-spotlight * { color: inherit !important; }
 .project-showcase { transition: transform .55s cubic-bezier(.22,1,.36,1), box-shadow .55s cubic-bezier(.22,1,.36,1); }
-.project-showcase:hover { transform: translateY(-5px); box-shadow: 0 30px 80px -32px rgb(6 46 45 / .42); }
+.project-showcase:hover { transform: translateY(-5px); box-shadow: 0 30px 80px -32px rgb(11 23 51 / .42); }
 
 @media (hover: hover) {
   .hero-spotlight-wrap:hover .hero-spotlight { opacity: 1; }
 }
 
-.closing-em { background: linear-gradient(90deg,#fff3c4,#ffd56b 50%,#f4b43f); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.range-brand { appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(to right,#039994 var(--p,50%),#e3e1d8 var(--p,50%)); outline: none; }
-.range-brand::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; border-radius: 999px; background: white; border: 2px solid #039994; box-shadow: 0 2px 10px rgb(6 46 45 / .25); cursor: grab; }
+.closing-em { background: linear-gradient(90deg,#f4f7ff,#c9d7ff 50%,#6f8fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.range-brand { appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(to right,#365cf5 var(--p,50%),#dce3f0 var(--p,50%)); outline: none; }
+.range-brand::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; border-radius: 999px; background: white; border: 2px solid #365cf5; box-shadow: 0 2px 10px rgb(11 23 51 / .25); cursor: grab; }
+
+.value-heading-spotlight {
+  color: #365cf5;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+  -webkit-mask-image: radial-gradient(circle 120px at var(--value-x, -200px) var(--value-y, -200px), #000 0%, #000 34%, transparent 100%);
+  mask-image: radial-gradient(circle 120px at var(--value-x, -200px) var(--value-y, -200px), #000 0%, #000 34%, transparent 100%);
+}
+.value-heading-wrap:hover .value-heading-spotlight { opacity: 1; }
+
+.value-card {
+  isolation: isolate;
+  position: relative;
+  transition: transform .5s cubic-bezier(.22,1,.36,1), border-color .4s ease, box-shadow .5s ease, background-color .4s ease;
+}
+.value-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(145deg, rgb(54 92 245 / .72), rgb(159 183 255 / .18) 48%, transparent 72%);
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+.value-card:hover,
+.value-card--active {
+  transform: translateY(-8px) !important;
+  border-color: rgb(54 92 245 / .34);
+  box-shadow: 0 0 0 6px rgb(54 92 245 / .07), 0 26px 70px -30px rgb(31 62 177 / .52);
+}
+.value-card:hover::before,
+.value-card--active::before { opacity: 1; }
+.value-card:hover .value-orbit,
+.value-card--active .value-orbit { filter: drop-shadow(0 0 10px rgb(54 92 245 / .38)); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
